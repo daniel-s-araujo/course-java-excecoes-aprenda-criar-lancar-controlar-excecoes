@@ -1,2 +1,2 @@
-# course-java-excecoes-aprenda-criar-lancar-controlar-excecoes
+# Java exceções
 Exemplos do curso "Java exceções: aprenda a criar, lançar e controlar exceções"
