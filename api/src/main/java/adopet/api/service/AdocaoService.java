@@ -40,20 +40,20 @@ public class AdocaoService {
 
         //Pet já adotado;
         if (pet.getAdotado()) {
-
+            throw new IllegalStateException("Pet já adotado");
         }
 
         //Pet com solicitação de adoção em andamento;
-        Boolean petAdocamEmAndamento = adocaoRepository.existsPetIdAndStatus(pet.getId(), StatusAdocao.AGUARDANDO_AVALIACAO);
+        Boolean petAdocamEmAndamento = adocaoRepository.existsByPetIdAndStatus(pet.getId(), StatusAdocao.AGUARDANDO_AVALIACAO);
         if (petAdocamEmAndamento) {
-
+            throw new UnsupportedOperationException("Pet com adoção em andamento");
         }
 
         //Tutor com 2 adoções aprovadas.
         Integer tutorAdocoes = adocaoRepository.countByTutorIdAndStatus(dto.idTutor(), StatusAdocao.APROVADO);
 
-        if (tutorAdocoes > 2) {
-
+        if (tutorAdocoes == 2) {
+            throw new IllegalStateException("Tutor com máximo de adoções");
         }
 
         adocaoRepository.save(new Adocao(tutor, pet, dto.motivo()));
